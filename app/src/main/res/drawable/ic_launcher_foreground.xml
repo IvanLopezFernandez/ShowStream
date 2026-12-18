@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Primer plano del icono adaptativo (zona segura de 66dp en el centro de 108dp) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFB547"
+        android:pathData="M44,34 L74,52 L44,70 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF6FA8FF"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M38,80 Q47,75 56,80 T74,80" />
+</vector>
