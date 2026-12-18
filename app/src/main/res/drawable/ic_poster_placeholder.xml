@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Imagen por defecto cuando la serie no tiene póster -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="300dp"
+    android:viewportWidth="200"
+    android:viewportHeight="300">
+    <path
+        android:fillColor="#FFD9DDE5"
+        android:pathData="M0,0 L200,0 L200,300 L0,300 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF8A93A6"
+        android:strokeWidth="8"
+        android:strokeLineJoin="round"
+        android:pathData="M45,120 L155,120 L155,195 L45,195 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF8A93A6"
+        android:strokeWidth="8"
+        android:strokeLineCap="round"
+        android:pathData="M80,90 L100,118 L120,90 M75,212 L125,212" />
+    <path
+        android:fillColor="#FF8A93A6"
+        android:pathData="M88,140 L118,157 L88,174 Z" />
+</vector>
