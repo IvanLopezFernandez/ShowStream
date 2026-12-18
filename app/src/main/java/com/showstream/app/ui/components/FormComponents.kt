@@ -21,11 +21,6 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 
-/**
- * Campo de texto reutilizado en login y registro.
- * Si hay error: borde rojo (isError), texto debajo (supportingText) y
- * semántica de error para que TalkBack lo lea.
- */
 @Composable
 fun FormTextField(
     value: String,
@@ -52,7 +47,7 @@ fun FormTextField(
         },
         visualTransformation = if (isPassword) PasswordVisualTransformation() else VisualTransformation.None,
         keyboardOptions = KeyboardOptions(keyboardType = keyboardType, imeAction = imeAction),
-        // Solo definimos "Done"; con "Next" Compose pasa el foco al siguiente campo por defecto
+        // Con Next dejamos el comportamiento por defecto para pasar al siguiente campo
         keyboardActions = KeyboardActions(onDone = { onImeAction() }),
         modifier = modifier
             .fillMaxWidth()
@@ -61,7 +56,6 @@ fun FormTextField(
     )
 }
 
-/** Botón principal que muestra un indicador de carga mientras se espera al servidor. */
 @Composable
 fun LoadingButton(
     text: String,

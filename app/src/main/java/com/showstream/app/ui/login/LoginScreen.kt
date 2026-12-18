@@ -54,20 +54,17 @@ fun LoginScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     val context = LocalContext.current
 
-    // Login correcto → el NavHost navega a la lista y limpia el backstack
     LaunchedEffect(uiState.loginSuccess) {
         if (uiState.loginSuccess) onLoginSuccess()
     }
 
-    // Mensajes de error del servidor en Snackbar
     LaunchedEffect(Unit) {
         viewModel.messages.collect { messageRes ->
             snackbarHostState.showSnackbar(context.getString(messageRes))
         }
     }
 
-    // Venimos del registro: avisamos de que ya puede iniciar sesión
-    // rememberSaveable sobrevive al giro de pantalla, así el aviso no se repite
+    // Evita repetir el aviso si se gira la pantalla
     var registeredMessageShown by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(showRegisteredMessage) {
         if (showRegisteredMessage && !registeredMessageShown) {

@@ -1,6 +1,5 @@
 package com.showstream.app.ui
 
-/** Etiquetas (Modifier.testTag) que usan los tests de UI para encontrar elementos. */
 object TestTags {
     const val SPLASH_SCREEN = "splash_screen"
     const val LOGIN_SCREEN = "login_screen"

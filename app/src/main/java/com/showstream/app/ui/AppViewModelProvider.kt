@@ -12,10 +12,6 @@ import com.showstream.app.ui.login.LoginViewModel
 import com.showstream.app.ui.register.RegisterViewModel
 import com.showstream.app.ui.splash.SplashViewModel
 
-/**
- * Factory que sabe crear cada ViewModel pasándole sus repositorios del AppContainer.
- * Uso en una pantalla: viewModel(factory = AppViewModelProvider.Factory)
- */
 object AppViewModelProvider {
     val Factory = viewModelFactory {
         initializer {
@@ -34,7 +30,6 @@ object AppViewModelProvider {
             )
         }
         initializer {
-            // SavedStateHandle contiene los argumentos de navegación (showId)
             ShowDetailViewModel(
                 savedStateHandle = createSavedStateHandle(),
                 showRepository = showStreamApp().container.showRepository

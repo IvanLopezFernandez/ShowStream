@@ -4,7 +4,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Test unitario (JVM, sin emulador) de la validación del formulario. */
 class CredentialsValidatorTest {
 
     @Test

@@ -6,11 +6,6 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
-/**
- * Cambia el color de los iconos de la barra de estado (hora, batería...) mientras
- * la pantalla está visible. En pantallas con la parte de arriba oscura (splash y lista)
- * pedimos iconos claros para que se vean bien. Al salir de la pantalla se deja como estaba.
- */
 @Composable
 fun StatusBarIcons(lightIcons: Boolean) {
     val view = LocalView.current
@@ -22,7 +17,7 @@ fun StatusBarIcons(lightIcons: Boolean) {
         } else {
             val controller = WindowCompat.getInsetsController(window, view)
             val previous = controller.isAppearanceLightStatusBars
-            // isAppearanceLightStatusBars = true significa iconos OSCUROS
+            // isAppearanceLightStatusBars = true pinta iconos oscuros
             controller.isAppearanceLightStatusBars = !lightIcons
             onDispose { controller.isAppearanceLightStatusBars = previous }
         }

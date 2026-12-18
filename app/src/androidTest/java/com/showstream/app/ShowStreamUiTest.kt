@@ -20,13 +20,6 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/**
- * Pruebas de interfaz con Compose (Tarea 5). Se ejecutan en emulador/dispositivo:
- * botón derecho sobre la clase → Run 'ShowStreamUiTest'.
- *
- * Antes de cada test dejamos la app en un estado conocido (sin sesión, sin series),
- * y después pintamos el NavHost completo, igual que hace MainActivity.
- */
 @RunWith(AndroidJUnit4::class)
 class ShowStreamUiTest {
 
@@ -45,34 +38,28 @@ class ShowStreamUiTest {
         }
     }
 
-    /** Espera (como mucho timeoutMs) a que exista un nodo con esa etiqueta. */
     private fun waitForTag(tag: String, timeoutMs: Long) {
         composeRule.waitUntil(timeoutMs) {
             composeRule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
         }
     }
 
-    /** Caso 1: con admin@lasalle.es / admin1234 se navega a la lista de series. Necesita Internet. */
+    // Comprueba que el login real navega a la lista de series
     @Test
     fun loginWithValidCredentials_navigatesToShowList() {
         composeRule.setContent { ShowStreamTheme { AppNavHost() } }
 
-        // Sin sesión, el splash (2 s) lleva al login
         waitForTag(TestTags.LOGIN_SCREEN, timeoutMs = 5_000)
 
         composeRule.onNodeWithTag(TestTags.EMAIL_FIELD).performTextInput("admin@lasalle.es")
         composeRule.onNodeWithTag(TestTags.PASSWORD_FIELD).performTextInput("admin1234")
         composeRule.onNodeWithTag(TestTags.LOGIN_BUTTON).performClick()
 
-        // La llamada al servicio real puede tardar unos segundos
         waitForTag(TestTags.SHOW_LIST_SCREEN, timeoutMs = 15_000)
         composeRule.onNodeWithTag(TestTags.SHOW_LIST_SCREEN).assertIsDisplayed()
     }
 
-    /**
-     * Caso 2: al pulsar un elemento del listado se abre su detalle.
-     * Guardamos una sesión y una serie de prueba en Room para no depender de la red.
-     */
+    // Sembramos sesión y una serie en Room para probar la navegación al detalle sin depender de red
     @Test
     fun clickOnShow_navigatesToDetail() {
         runBlocking {
@@ -82,7 +69,6 @@ class ShowStreamUiTest {
 
         composeRule.setContent { ShowStreamTheme { AppNavHost() } }
 
-        // Con sesión, el splash lleva directamente a la lista
         waitForTag(TestTags.SHOW_ITEM, timeoutMs = 10_000)
         composeRule.onAllNodesWithTag(TestTags.SHOW_ITEM).onFirst().performClick()
 

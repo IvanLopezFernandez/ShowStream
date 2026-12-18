@@ -7,10 +7,7 @@ import com.showstream.app.data.remote.NetworkModule
 import com.showstream.app.data.repository.AuthRepository
 import com.showstream.app.data.repository.ShowRepository
 
-/**
- * Contenedor de dependencias de toda la app.
- * Los ViewModels piden aquí los repositorios (ver AppViewModelProvider).
- */
+// Contenedor de dependencias de la app
 class AppContainer(context: Context) {
 
     val database: AppDatabase = AppDatabase.getInstance(context)

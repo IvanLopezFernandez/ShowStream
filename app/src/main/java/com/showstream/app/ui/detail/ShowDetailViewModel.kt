@@ -16,10 +16,6 @@ sealed interface ShowDetailUiState {
     data class Success(val show: Show) : ShowDetailUiState
 }
 
-/**
- * Lee el id de la serie de los argumentos de navegación ("detail/{showId}")
- * y observa esa serie en Room. No llama a la API: el detalle funciona offline.
- */
 class ShowDetailViewModel(
     savedStateHandle: SavedStateHandle,
     showRepository: ShowRepository

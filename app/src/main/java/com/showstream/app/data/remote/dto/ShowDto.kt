@@ -1,9 +1,5 @@
 package com.showstream.app.data.remote.dto
 
-/**
- * DTO = objeto tal cual viene en el JSON de TV Maze. Solo declaramos los campos que usamos;
- * Gson ignora el resto. Casi todo es nullable porque la API puede devolver null.
- */
 data class ShowDto(
     val id: Int,
     val name: String?,
@@ -22,7 +18,6 @@ data class ShowDto(
 
 data class RatingDto(val average: Double?)
 
-/** Sirve tanto para "network" (cadena de TV) como para "webChannel" (plataforma online). */
 data class ChannelDto(val name: String?)
 
 data class ImageDto(

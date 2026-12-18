@@ -6,10 +6,6 @@ import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.POST
 
-/**
- * Servicio de login y registro del anexo. Devolvemos Response<> en lugar del cuerpo
- * directamente para poder leer el código HTTP (200, 201, 401, 409...) sin excepciones.
- */
 interface AuthApi {
 
     @POST("login")

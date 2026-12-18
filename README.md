@@ -1,46 +1,41 @@
 # ShowStream
 
-App Android para explorar un catálogo de series (práctica Endterm M07).
+Aplicación Android de catálogo de series hecha para la práctica Endterm de M07 (2º DAM). Permite iniciar sesión, ver el listado de series obtenido de TV Maze, consultarlo también sin conexión gracias a la caché local en Room y abrir la ficha completa de cada serie con enlace a su web oficial.
 
-## Tecnologías
+## Stack utilizado
 
-- Kotlin 2.2 + Jetpack Compose (Material 3)
-- Arquitectura MVVM con repositorios
-- Retrofit + OkHttp (API de TV Maze y servicio de login)
-- Room (caché local para uso sin conexión)
-- DataStore (sesión del usuario)
-- Coil 3 (carga de imágenes)
+- Kotlin 2.2 y Jetpack Compose (Material 3)
+- Arquitectura MVVM con repositorios e inyección manual (`AppContainer`)
+- Retrofit + Gson y OkHttp para las peticiones de red
+- Room (KSP) para guardar el catálogo en local
+- DataStore Preferences para mantener la sesión
+- Coil 3 para cargar los pósters
 - Navigation Compose
 
-## Puesta en marcha
+## Cómo ejecutar el proyecto
 
-1. Abrir el proyecto con Android Studio.
-2. Añadir en `local.properties` (este fichero no se sube al repositorio):
+1. Abre la carpeta del proyecto en Android Studio.
+2. En `local.properties` (ignorado por Git) añade la clave del servicio de login:
 
+   ```properties
+   AUTH_API_KEY=<clave_del_servicio>
    ```
-   AUTH_API_KEY=<clave del servicio de login>
-   ```
 
-3. Sincronizar Gradle y ejecutar la configuración `app`.
+3. Sincroniza Gradle y ejecuta la app en un emulador o móvil.
+4. Credenciales de prueba: `admin@lasalle.es` / `admin1234` (también se pueden crear cuentas nuevas desde la pantalla de registro).
 
-Usuario de prueba: `admin@lasalle.es` / `admin1234`.
+## Organización del código
 
-## Estructura
+- `data/local`: base de datos Room (`ShowEntity`, `ShowDao`, `AppDatabase`) y `SessionManager` con DataStore.
+- `data/remote`: clientes Retrofit (`TvMazeApi`, `AuthApi`), DTOs e interceptor para `X-Api-Key`.
+- `data/mapper`: conversión de DTO a entidad de Room y modelo de dominio.
+- `data/repository`: `ShowRepository` y `AuthRepository`.
+- `di`: `AppContainer` para crear y compartir las dependencias.
+- `domain/model`: modelo `Show` usado por la interfaz.
+- `ui`: pantallas y ViewModels (`splash`, `login`, `register`, `list`, `detail`), navegación y componentes comunes.
+- `util`: validación del formulario y limpieza de etiquetas HTML del resumen.
 
-```
-com.showstream.app
-├── data
-│   ├── local        Room (ShowEntity, ShowDao, AppDatabase) y DataStore (SessionManager)
-│   ├── remote       Retrofit (TvMazeApi, AuthApi, DTOs, interceptor de la API key)
-│   ├── mapper       DTO → Entity → modelo de dominio
-│   └── repository   ShowRepository, AuthRepository
-├── di               AppContainer (dependencias manuales)
-├── domain/model     Show
-├── ui               Pantallas Compose + ViewModels (splash, login, register, list, detail)
-└── util             Validación de formularios y limpieza de HTML
-```
+## Pruebas
 
-## Tests
-
-- Unitarios (`app/src/test`): validación de credenciales y limpieza de HTML.
-- UI con Compose (`app/src/androidTest`): login válido → lista, y lista → detalle.
+- Tests unitarios (`app/src/test`): validación de email/contraseña y limpieza de HTML.
+- Tests de UI (`app/src/androidTest`): flujo de login válido hacia la lista y apertura del detalle al pulsar una serie.

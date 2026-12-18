@@ -1,9 +1,5 @@
 package com.showstream.app.domain.model
 
-/**
- * Modelo que usa la interfaz. No depende ni de Retrofit (DTO) ni de Room (Entity):
- * si cambia la API o la base de datos, las pantallas no se enteran.
- */
 data class Show(
     val id: Int,
     val name: String,

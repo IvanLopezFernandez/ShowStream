@@ -7,18 +7,13 @@ import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
-/**
- * Configuración de red. Como hay DOS servicios distintos (TV Maze y el de login),
- * creamos dos instancias de Retrofit, cada una con su URL base.
- * Solo el cliente del login lleva el interceptor con la cabecera X-Api-Key.
- */
+// Dos clientes Retrofit separados para que X-Api-Key solo se envíe al servicio de auth
 object NetworkModule {
 
     private const val TVMAZE_BASE_URL = "https://api.tvmaze.com/"
     private const val AUTH_BASE_URL = "https://authfunction-vqjksimkta-ew.a.run.app/"
     private const val TIMEOUT_SECONDS = 15L
 
-    // En debug registra en Logcat la URL y el código de respuesta (nivel BASIC: sin cuerpos ni cabeceras)
     private val loggingInterceptor = HttpLoggingInterceptor().apply {
         level = if (BuildConfig.DEBUG) HttpLoggingInterceptor.Level.BASIC
         else HttpLoggingInterceptor.Level.NONE

@@ -107,7 +107,6 @@ private fun ShowDetailContent(show: Show, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val notAvailable = stringResource(R.string.not_available)
 
-    // verticalScroll: la sinopsis puede ser larga y en pantallas pequeñas no cabe
     Column(
         modifier = modifier
             .verticalScroll(rememberScrollState())
@@ -121,8 +120,6 @@ private fun ShowDetailContent(show: Show, modifier: Modifier = Modifier) {
         )
         Spacer(Modifier.height(12.dp))
 
-        // Póster a la izquierda y datos a la derecha: así en un móvil pequeño
-        // se ve casi toda la ficha sin hacer scroll
         Row {
             AsyncImage(
                 model = show.imageOriginal,
@@ -137,7 +134,6 @@ private fun ShowDetailContent(show: Show, modifier: Modifier = Modifier) {
                     .clip(RoundedCornerShape(12.dp))
             )
             Spacer(Modifier.width(12.dp))
-            // Datos relevantes (mínimo 5). Si falta alguno, se muestra "No disponible".
             Column(Modifier.weight(1f)) {
                 InfoRow(R.string.detail_genres, show.genres.ifBlank { notAvailable })
                 InfoRow(R.string.detail_premiered, formatDate(show.premiered) ?: notAvailable)
@@ -153,7 +149,6 @@ private fun ShowDetailContent(show: Show, modifier: Modifier = Modifier) {
             show.runtime?.let { stringResource(R.string.detail_runtime_value, it) } ?: notAvailable
         )
 
-        // El botón solo existe si la API trae officialSite
         show.officialSite?.let { url ->
             Spacer(Modifier.height(12.dp))
             Button(
@@ -182,7 +177,6 @@ private fun ShowDetailContent(show: Show, modifier: Modifier = Modifier) {
 
 @Composable
 private fun InfoRow(@StringRes labelRes: Int, value: String) {
-    // mergeDescendants: TalkBack lee "Estado, Finalizada" como un único elemento
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -198,7 +192,6 @@ private fun InfoRow(@StringRes labelRes: Int, value: String) {
     }
 }
 
-/** Intent implícito: Android elige la app que sabe abrir URLs (el navegador). */
 private fun openInBrowser(context: Context, url: String) {
     val intent = Intent(Intent.ACTION_VIEW, url.toUri())
     try {
@@ -208,7 +201,6 @@ private fun openInBrowser(context: Context, url: String) {
     }
 }
 
-/** "2013-06-24" → "24/06/2013" */
 private fun formatDate(date: String?): String? {
     if (date.isNullOrBlank()) return null
     return try {

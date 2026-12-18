@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Necesario para Retrofit (API) y Coil (imágenes) -->
     <uses-permission android:name="android.permission.INTERNET" />
 
-    <!-- allowBackup=false: la sesión y la caché se borran al desinstalar y no se restauran
-         desde una copia de seguridad de Google. -->
+    <!-- Sin backup automático para que la sesión no se restaure al reinstalar -->
     <application
         android:name=".ShowStreamApplication"
         android:allowBackup="false"

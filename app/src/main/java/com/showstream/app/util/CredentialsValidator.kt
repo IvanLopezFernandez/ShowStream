@@ -1,10 +1,6 @@
 package com.showstream.app.util
 
-/**
- * Validación de los formularios de login y registro.
- * Usamos una expresión regular propia en lugar de android.util.Patterns
- * para poder probarla con un test unitario sin emulador.
- */
+// Regex propia para poder testearla en JVM sin depender de android.util.Patterns
 object CredentialsValidator {
 
     const val MIN_PASSWORD_LENGTH = 8

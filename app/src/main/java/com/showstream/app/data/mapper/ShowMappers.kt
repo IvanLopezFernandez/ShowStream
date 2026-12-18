@@ -5,11 +5,6 @@ import com.showstream.app.data.remote.dto.ShowDto
 import com.showstream.app.domain.model.Show
 import com.showstream.app.util.HtmlCleaner
 
-/**
- * Conversión de datos entre capas:
- *   API (ShowDto) → base de datos (ShowEntity) → UI (Show)
- * Aquí limpiamos el HTML del resumen y aplanamos los objetos anidados del JSON.
- */
 fun ShowDto.toEntity(): ShowEntity = ShowEntity(
     id = id,
     name = name.orEmpty(),
@@ -20,7 +15,7 @@ fun ShowDto.toEntity(): ShowEntity = ShowEntity(
     status = status,
     language = language,
     rating = rating?.average,
-    // Algunas series no tienen cadena de TV pero sí plataforma web (ej. Netflix)
+    // Algunas series vienen con webChannel en vez de network
     network = network?.name ?: webChannel?.name,
     runtime = runtime,
     summary = summary?.let { HtmlCleaner.clean(it) },

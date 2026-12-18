@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Excluimos todo de la copia en la nube y de la transferencia entre dispositivos (Android 12+) -->
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="root" />

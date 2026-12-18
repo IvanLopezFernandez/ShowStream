@@ -27,7 +27,6 @@ data class RegisterUiState(
     val registerSuccess: Boolean = false
 )
 
-/** Tarea 9 (opcional): registro de usuario. */
 class RegisterViewModel(private val authRepository: AuthRepository) : ViewModel() {
 
     private val _uiState = MutableStateFlow(RegisterUiState())
@@ -54,7 +53,7 @@ class RegisterViewModel(private val authRepository: AuthRepository) : ViewModel(
             !CredentialsValidator.isValidEmail(state.email) -> R.string.error_email_invalid
             else -> null
         }
-        // El servicio exige mínimo 8 caracteres, lo comprobamos antes de llamarlo
+        // El backend pide al menos 8 caracteres
         val passwordError = when {
             state.password.isEmpty() -> R.string.error_password_empty
             !CredentialsValidator.isLongEnough(state.password) -> R.string.error_password_short

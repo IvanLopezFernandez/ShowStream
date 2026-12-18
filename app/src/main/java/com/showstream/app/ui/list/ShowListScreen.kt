@@ -76,7 +76,7 @@ fun ShowListScreen(
 
     LaunchedEffect(loggedOut) {
         if (loggedOut) {
-            // Además de Room y la sesión, vaciamos la caché de imágenes de Coil
+            // Limpia también la caché de imágenes de Coil al salir
             withContext(Dispatchers.IO) {
                 SingletonImageLoader.get(context).let { loader ->
                     loader.memoryCache?.clear()
@@ -102,7 +102,6 @@ fun ShowListScreen(
                         onClick = viewModel::logout,
                         modifier = Modifier.testTag(TestTags.LOGOUT_BUTTON)
                     ) {
-                        // El texto del botón ya describe la acción, el icono es decorativo
                         Icon(
                             Icons.AutoMirrored.Filled.ExitToApp,
                             contentDescription = null,
@@ -153,7 +152,6 @@ private fun ShowList(
 ) {
     Column(modifier) {
         if (isOffline) {
-            // Aviso no bloqueante: estamos enseñando datos de Room porque falló la red
             Text(
                 text = stringResource(R.string.offline_banner),
                 style = MaterialTheme.typography.bodyMedium,
@@ -183,7 +181,6 @@ private fun ShowItem(show: Show, onClick: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .testTag(TestTags.SHOW_ITEM)
-            // onClickLabel: TalkBack dirá "Doble toque para ver detalle"
             .clickable(onClickLabel = openDetailLabel, onClick = onClick)
     ) {
         Row(
@@ -195,7 +192,7 @@ private fun ShowItem(show: Show, onClick: () -> Unit) {
                 contentDescription = stringResource(R.string.cd_poster, show.name),
                 placeholder = painterResource(R.drawable.ic_poster_placeholder),
                 error = painterResource(R.drawable.ic_poster_placeholder),
-                fallback = painterResource(R.drawable.ic_poster_placeholder), // si la URL es null
+                fallback = painterResource(R.drawable.ic_poster_placeholder),
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .size(width = 64.dp, height = 90.dp)

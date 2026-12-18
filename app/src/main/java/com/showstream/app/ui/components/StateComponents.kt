@@ -27,10 +27,6 @@ import androidx.compose.ui.unit.dp
 import com.showstream.app.R
 import com.showstream.app.ui.TestTags
 
-/**
- * Estado de carga centrado. mergeDescendants hace que TalkBack lea el bloque entero
- * ("Cargando series…") y liveRegion hace que se anuncie al aparecer.
- */
 @Composable
 fun LoadingState(message: String, modifier: Modifier = Modifier) {
     Column(
@@ -46,7 +42,6 @@ fun LoadingState(message: String, modifier: Modifier = Modifier) {
     }
 }
 
-/** Estado de error centrado con mensaje comprensible y botón "Reintentar". */
 @Composable
 fun ErrorState(message: String, onRetry: () -> Unit, modifier: Modifier = Modifier) {
     Column(
@@ -56,7 +51,7 @@ fun ErrorState(message: String, onRetry: () -> Unit, modifier: Modifier = Modifi
     ) {
         Icon(
             Icons.Filled.Warning,
-            contentDescription = null, // decorativo: el texto ya explica el error
+            contentDescription = null,
             tint = MaterialTheme.colorScheme.error,
             modifier = Modifier.size(56.dp)
         )
@@ -65,7 +60,6 @@ fun ErrorState(message: String, onRetry: () -> Unit, modifier: Modifier = Modifi
             text = message,
             style = MaterialTheme.typography.titleMedium,
             textAlign = TextAlign.Center,
-            // Assertive: el lector de pantalla interrumpe para anunciar el error
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Assertive }
         )
         Spacer(Modifier.height(16.dp))

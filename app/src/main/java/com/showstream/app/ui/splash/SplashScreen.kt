@@ -40,7 +40,6 @@ fun SplashScreen(
     // Fondo azul oscuro: iconos de la barra de estado en blanco
     StatusBarIcons(lightIcons = true)
 
-    // Cuando el ViewModel ya sabe si hay sesión, avisamos al NavHost para que navegue
     LaunchedEffect(isLoggedIn) {
         isLoggedIn?.let { onSplashFinished(it) }
     }

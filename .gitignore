@@ -1,4 +1,4 @@
-# Ficheros generados por Gradle / Android Studio
+# Gradle / Android Studio
 .gradle/
 build/
 app/build/
@@ -10,13 +10,13 @@ captures/
 .cxx/
 .kotlin/
 
-# Secretos: nunca se suben
+# Claves y configuracion local
 local.properties
 *.jks
 *.keystore
 keystore.properties
 
-# Binarios generados (se entregan en el ZIP, no en el repo)
+# Release
 *.apk
 *.aab
 app/release/

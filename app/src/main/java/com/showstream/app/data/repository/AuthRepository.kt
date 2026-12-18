@@ -6,13 +6,12 @@ import com.showstream.app.data.remote.dto.AuthRequest
 import java.io.IOException
 import kotlinx.coroutines.flow.Flow
 
-/** Posibles resultados de login/registro, para que el ViewModel decida qué mensaje mostrar. */
 sealed interface AuthResult {
     data object Success : AuthResult
-    data object InvalidCredentials : AuthResult      // 400 / 401 en login
-    data object EmailAlreadyRegistered : AuthResult  // 409 en registro
-    data object NetworkError : AuthResult            // sin conexión / timeout
-    data object ServerError : AuthResult             // cualquier otro código
+    data object InvalidCredentials : AuthResult
+    data object EmailAlreadyRegistered : AuthResult
+    data object NetworkError : AuthResult
+    data object ServerError : AuthResult
 }
 
 class AuthRepository(
@@ -43,7 +42,7 @@ class AuthRepository(
         return try {
             val response = api.register(AuthRequest(email.trim(), password))
             when {
-                response.isSuccessful -> AuthResult.Success   // 201 Created
+                response.isSuccessful -> AuthResult.Success
                 response.code() == 409 -> AuthResult.EmailAlreadyRegistered
                 else -> AuthResult.ServerError
             }
