@@ -41,6 +41,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -68,7 +69,7 @@ fun ShowDetailScreen(
             TopAppBar(
                 title = {
                     val title = (uiState as? ShowDetailUiState.Success)?.show?.name.orEmpty()
-                    Text(title, maxLines = 1)
+                    Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
@@ -86,7 +87,10 @@ fun ShowDetailScreen(
             .padding(innerPadding)
 
         when (val state = uiState) {
-            ShowDetailUiState.Loading -> LoadingState(message = "", modifier = contentModifier)
+            ShowDetailUiState.Loading -> LoadingState(
+                message = stringResource(R.string.loading_show),
+                modifier = contentModifier
+            )
             ShowDetailUiState.NotFound -> Column(
                 modifier = contentModifier.padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
@@ -138,7 +142,7 @@ private fun ShowDetailContent(show: Show, modifier: Modifier = Modifier) {
                 InfoRow(R.string.detail_genres, show.genres.ifBlank { notAvailable })
                 InfoRow(R.string.detail_premiered, formatDate(show.premiered) ?: notAvailable)
                 InfoRow(R.string.detail_status, statusText(show.status) ?: notAvailable)
-                InfoRow(R.string.detail_rating, show.rating?.let { "$it / 10" } ?: notAvailable)
+                InfoRow(R.string.detail_rating, show.rating?.let { stringResource(R.string.rating_out_of_ten, it.toString()) } ?: notAvailable)
             }
         }
         Spacer(Modifier.height(8.dp))

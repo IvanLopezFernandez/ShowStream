@@ -2,6 +2,7 @@ package com.showstream.app.ui.list
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -54,6 +55,7 @@ import com.showstream.app.ui.AppViewModelProvider
 import com.showstream.app.ui.TestTags
 import com.showstream.app.ui.components.ErrorState
 import com.showstream.app.ui.components.LoadingState
+import com.showstream.app.ui.components.StatusBarIcons
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -67,6 +69,10 @@ fun ShowListScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val loggedOut by viewModel.loggedOut.collectAsStateWithLifecycle()
     val context = LocalContext.current
+
+    // En tema claro la barra superior es azul oscuro: iconos de la barra de estado en blanco.
+    // En tema oscuro la barra es ámbar (clara): iconos oscuros.
+    StatusBarIcons(lightIcons = !isSystemInDarkTheme())
 
     LaunchedEffect(loggedOut) {
         if (loggedOut) {

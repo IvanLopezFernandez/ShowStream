@@ -26,6 +26,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.showstream.app.R
 import com.showstream.app.ui.AppViewModelProvider
 import com.showstream.app.ui.TestTags
+import com.showstream.app.ui.components.StatusBarIcons
 import com.showstream.app.ui.theme.BrandAmber
 import com.showstream.app.ui.theme.BrandNavy
 
@@ -35,6 +36,9 @@ fun SplashScreen(
     viewModel: SplashViewModel = viewModel(factory = AppViewModelProvider.Factory)
 ) {
     val isLoggedIn by viewModel.isLoggedIn.collectAsStateWithLifecycle()
+
+    // Fondo azul oscuro: iconos de la barra de estado en blanco
+    StatusBarIcons(lightIcons = true)
 
     // Cuando el ViewModel ya sabe si hay sesión, avisamos al NavHost para que navegue
     LaunchedEffect(isLoggedIn) {
