@@ -20,9 +20,9 @@ data class RegisterUiState(
     val email: String = "",
     val password: String = "",
     val repeatPassword: String = "",
-    @StringRes val emailError: Int? = null,
-    @StringRes val passwordError: Int? = null,
-    @StringRes val repeatPasswordError: Int? = null,
+    @param:StringRes val emailError: Int? = null,
+    @param:StringRes val passwordError: Int? = null,
+    @param:StringRes val repeatPasswordError: Int? = null,
     val isLoading: Boolean = false,
     val registerSuccess: Boolean = false
 )
