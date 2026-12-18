@@ -1,0 +1,67 @@
+<resources>
+    <string name="app_name">ShowStream</string>
+
+    <!-- Splash -->
+    <string name="cd_app_logo">Logo de ShowStream</string>
+    <string name="splash_tagline">Tu catálogo de series</string>
+
+    <!-- Login -->
+    <string name="login_title">Iniciar sesión</string>
+    <string name="field_email">Email</string>
+    <string name="field_password">Contraseña</string>
+    <string name="field_repeat_password">Repetir contraseña</string>
+    <string name="button_login">Iniciar sesión</string>
+    <string name="button_go_to_register">¿No tienes cuenta? Regístrate</string>
+    <string name="cd_loading_login">Iniciando sesión</string>
+
+    <!-- Registro -->
+    <string name="register_title">Crear cuenta</string>
+    <string name="button_register">Registrarse</string>
+    <string name="cd_loading_register">Registrando usuario</string>
+    <string name="register_success">Registro completado. Ya puedes iniciar sesión.</string>
+
+    <!-- Errores de formulario -->
+    <string name="error_email_empty">El email no puede estar vacío</string>
+    <string name="error_email_invalid">Introduce un email válido (ej. nombre@dominio.com)</string>
+    <string name="error_password_empty">La contraseña no puede estar vacía</string>
+    <string name="error_password_short">La contraseña debe tener al menos 8 caracteres</string>
+    <string name="error_password_mismatch">Las contraseñas no coinciden</string>
+
+    <!-- Errores de servidor -->
+    <string name="error_invalid_credentials">Email o contraseña incorrectos. Inténtalo de nuevo.</string>
+    <string name="error_email_already_registered">Ese email ya está registrado.</string>
+    <string name="error_no_connection">No hay conexión. Comprueba tu red e inténtalo de nuevo.</string>
+    <string name="error_server">Error del servidor. Inténtalo de nuevo más tarde.</string>
+
+    <!-- Lista -->
+    <string name="button_logout">Cerrar sesión</string>
+    <string name="loading_shows">Cargando series…</string>
+    <string name="error_loading_network">Error al cargar. Por favor, verifica tu conexión.</string>
+    <string name="error_loading_server">Error al cargar. El servidor no responde correctamente.</string>
+    <string name="error_loading_unknown">Error al cargar las series.</string>
+    <string name="button_retry">Reintentar</string>
+    <string name="offline_banner">Sin conexión: mostrando series guardadas</string>
+    <string name="cd_poster">Póster de la serie %1$s</string>
+    <string name="action_open_detail">ver detalle</string>
+    <string name="rating_value">Puntuación: %1$s</string>
+
+    <!-- Detalle -->
+    <string name="cd_back">Volver</string>
+    <string name="detail_genres">Géneros</string>
+    <string name="detail_premiered">Fecha de estreno</string>
+    <string name="detail_status">Estado</string>
+    <string name="detail_language">Idioma</string>
+    <string name="detail_network">Cadena / plataforma</string>
+    <string name="detail_rating">Puntuación media</string>
+    <string name="detail_runtime">Duración</string>
+    <string name="detail_runtime_value">%1$d min</string>
+    <string name="detail_summary">Sinopsis</string>
+    <string name="not_available">No disponible</string>
+    <string name="button_official_site">Más info (sitio oficial)</string>
+    <string name="error_no_browser">No hay ningún navegador instalado</string>
+    <string name="detail_not_found">No se ha encontrado la serie.</string>
+    <string name="status_running">En emisión</string>
+    <string name="status_ended">Finalizada</string>
+    <string name="status_tbd">Pendiente de confirmar</string>
+    <string name="status_in_development">En desarrollo</string>
+</resources>
