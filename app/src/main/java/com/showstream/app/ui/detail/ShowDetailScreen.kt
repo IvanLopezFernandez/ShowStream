@@ -6,11 +6,15 @@ import android.content.Intent
 import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -105,19 +109,6 @@ private fun ShowDetailContent(show: Show, modifier: Modifier = Modifier) {
             .verticalScroll(rememberScrollState())
             .padding(16.dp)
     ) {
-        AsyncImage(
-            model = show.imageOriginal,
-            contentDescription = stringResource(R.string.cd_poster, show.name),
-            placeholder = painterResource(R.drawable.ic_poster_placeholder),
-            error = painterResource(R.drawable.ic_poster_placeholder),
-            fallback = painterResource(R.drawable.ic_poster_placeholder),
-            contentScale = ContentScale.Fit,
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(max = 420.dp)
-        )
-        Spacer(Modifier.height(16.dp))
-
         Text(
             text = show.name,
             style = MaterialTheme.typography.headlineSmall,
@@ -126,17 +117,48 @@ private fun ShowDetailContent(show: Show, modifier: Modifier = Modifier) {
         )
         Spacer(Modifier.height(12.dp))
 
-        // Datos relevantes (mínimo 5). Si falta alguno, se muestra "No disponible".
-        InfoRow(R.string.detail_genres, show.genres.ifBlank { notAvailable })
-        InfoRow(R.string.detail_premiered, formatDate(show.premiered) ?: notAvailable)
-        InfoRow(R.string.detail_status, statusText(show.status) ?: notAvailable)
+        // Póster a la izquierda y datos a la derecha: así en un móvil pequeño
+        // se ve casi toda la ficha sin hacer scroll
+        Row {
+            AsyncImage(
+                model = show.imageOriginal,
+                contentDescription = stringResource(R.string.cd_poster, show.name),
+                placeholder = painterResource(R.drawable.ic_poster_placeholder),
+                error = painterResource(R.drawable.ic_poster_placeholder),
+                fallback = painterResource(R.drawable.ic_poster_placeholder),
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .width(150.dp)
+                    .aspectRatio(2f / 3f)
+                    .clip(RoundedCornerShape(12.dp))
+            )
+            Spacer(Modifier.width(12.dp))
+            // Datos relevantes (mínimo 5). Si falta alguno, se muestra "No disponible".
+            Column(Modifier.weight(1f)) {
+                InfoRow(R.string.detail_genres, show.genres.ifBlank { notAvailable })
+                InfoRow(R.string.detail_premiered, formatDate(show.premiered) ?: notAvailable)
+                InfoRow(R.string.detail_status, statusText(show.status) ?: notAvailable)
+                InfoRow(R.string.detail_rating, show.rating?.let { "$it / 10" } ?: notAvailable)
+            }
+        }
+        Spacer(Modifier.height(8.dp))
         InfoRow(R.string.detail_language, show.language ?: notAvailable)
         InfoRow(R.string.detail_network, show.network ?: notAvailable)
-        InfoRow(R.string.detail_rating, show.rating?.let { "$it / 10" } ?: notAvailable)
         InfoRow(
             R.string.detail_runtime,
             show.runtime?.let { stringResource(R.string.detail_runtime_value, it) } ?: notAvailable
         )
+
+        // El botón solo existe si la API trae officialSite
+        show.officialSite?.let { url ->
+            Spacer(Modifier.height(12.dp))
+            Button(
+                onClick = { openInBrowser(context, url) },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(stringResource(R.string.button_official_site))
+            }
+        }
 
         HorizontalDivider(Modifier.padding(vertical = 12.dp))
 
@@ -150,17 +172,6 @@ private fun ShowDetailContent(show: Show, modifier: Modifier = Modifier) {
             text = show.summary?.ifBlank { null } ?: notAvailable,
             style = MaterialTheme.typography.bodyMedium
         )
-
-        // El botón solo existe si la API trae officialSite
-        show.officialSite?.let { url ->
-            Spacer(Modifier.height(16.dp))
-            Button(
-                onClick = { openInBrowser(context, url) },
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(stringResource(R.string.button_official_site))
-            }
-        }
         Spacer(Modifier.height(16.dp))
     }
 }
