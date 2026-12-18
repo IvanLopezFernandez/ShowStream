@@ -52,7 +52,8 @@ fun FormTextField(
         },
         visualTransformation = if (isPassword) PasswordVisualTransformation() else VisualTransformation.None,
         keyboardOptions = KeyboardOptions(keyboardType = keyboardType, imeAction = imeAction),
-        keyboardActions = KeyboardActions(onAny = { onImeAction() }),
+        // Solo definimos "Done"; con "Next" Compose pasa el foco al siguiente campo por defecto
+        keyboardActions = KeyboardActions(onDone = { onImeAction() }),
         modifier = modifier
             .fillMaxWidth()
             .testTag(testTag)
